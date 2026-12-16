@@ -96,12 +96,12 @@ def build(out):
         assert [p for p in apk.namelist() if p.startswith("assets/")] == ["assets/courses.json"]
         assert apk.read("classes.dex").startswith(b"dex\n")
     shutil.copyfile(final,ROOT / "课铃.apk")
-    name = "课铃-2.3-通用版.apk"
+    name = "课铃-2.3.1-通用版.apk"
     shutil.copyfile(final,ROOT / name)
     with ZipFile(ROOT / "课铃手机安装包.zip","w",ZIP_DEFLATED) as package:
         package.write(final, name)
         package.writestr("使用说明.txt",(ROOT / "使用说明.md").read_text(encoding="utf-8").encode("utf-8-sig"))
-    print("已生成课铃 2.3 通用安装包")
+    print("已生成课铃 2.3.1 通用安装包")
 
 if __name__ == "__main__":
     with tempfile.TemporaryDirectory(dir=BUILD) as folder:

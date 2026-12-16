@@ -339,7 +339,7 @@ final class SetupGuide {
         boolean missed=Alerts.missedTest(a);
         boolean confirmed=progress.lockConfirmed();
         LinearLayout box=card(body);
-        text(box,phone.brand+"  ·  "+(Alerts.clockMode(a)?"系统闹钟模式":"普通提醒"),16,INK,true,0);
+        text(box,Alerts.clockMode(a)?"系统闹钟模式":"普通提醒",16,INK,true,0);
         text(box,Alerts.channelName(a)+"  ·  "+phone.volume,14,SUB,false,5);
         if (!a.schedule.enabled) {
             text(box,"课前提醒已暂停，测试只会发送测试通知。",14,BROWN,true,9);
@@ -395,10 +395,10 @@ final class SetupGuide {
         boolean needBackground=missed || !phone.background.isEmpty() ||
                 (Alerts.testSent(a)>0 && sent==0);
         if (needBackground && trouble==0) background(body,phone,allowed && exact);
-        if (trouble==0 && phone.display.isEmpty() && phone.channel.isEmpty() && phone.sound.isEmpty()) {
+        if (trouble==0) {
             if (allowed) link(body,"立即试听通知铃声",a::audition);
             link(body,"没声音？换铃声或检查音量",()->{trouble=1; a.refreshPage();});
-            link(body,"锁屏没显示？查看 "+phone.brand+" 设置",()->{trouble=2; a.refreshPage();});
+            link(body,"锁屏没显示？检查锁屏通知",()->{trouble=2; a.refreshPage();});
             if (!needBackground) link(body,"解锁才收到？检查后台和定时",()->{trouble=3; a.refreshPage();});
             extras(body);
             return;
@@ -410,7 +410,7 @@ final class SetupGuide {
             return;
         }
         if (trouble==2) {
-            display(body,phone);
+            display(body);
             extras(body);
             return;
         }
@@ -422,12 +422,11 @@ final class SetupGuide {
         if (phone.sound.isEmpty()) link(sound,"打开系统声音设置",a::deviceSound);
         text(sound,"切换后，正式提醒也使用所选通知类别。声音仍受系统静音和勿扰控制。",13,SUB,false,10);
         link(sound,Alerts.chime(a)?"换回原通知类别并试听":"换用课铃双音并试听",()->{trouble=0; a.changeSound();});
-        if (trouble!=0 && allowed && exact) {
+        if (allowed && exact) {
             action(sound,"30 秒后重新测试",this::retry);
             if (trouble==1 && sent>0 && !confirmed) link(sound,"只确认看到了，跳过声音验证",()->answer(sent,false));
         }
-        if (trouble==0) link(body,"锁屏没显示？查看 "+phone.brand+" 设置",()->{trouble=2; a.refreshPage();});
-        if (!needBackground || trouble!=0) link(body,"解锁才收到？检查后台和定时",()->{trouble=3; a.refreshPage();});
+        link(body,"解锁才收到？检查后台和定时",()->{trouble=3; a.refreshPage();});
         extras(body);
     }
 
@@ -437,10 +436,10 @@ final class SetupGuide {
         link(body,"仍收不到？导出后续课程到日历",a::exportCalendar);
     }
 
-    private void display(LinearLayout body,PhoneCheck phone) {
+    private void display(LinearLayout body) {
         LinearLayout screen=card(body);
         text(screen,"锁屏上看不到？",16,INK,true,0);
-        text(screen,phone.displayHelp(),14,SUB,false,7);
+        text(screen,"先点亮屏幕，保持锁定。如果仍看不到，请允许课铃显示锁屏通知。仅屏幕没有自动亮起时，可在系统设置中搜索「通知亮屏」。",14,SUB,false,7);
         link(screen,"查看课铃的锁屏通知设置",a::notifications);
         text(screen,"需要显示教室时，在下方「锁屏详情」里允许显示课程和教室。旁人也可能看到。",13,SUB,false,8);
         if (trouble==2 && Alerts.allowed(a) && Alerts.exact(a)) action(screen,"30 秒后重新测试",this::retry);
@@ -448,7 +447,7 @@ final class SetupGuide {
 
     private void background(LinearLayout body,PhoneCheck phone,boolean ready) {
         LinearLayout bg=card(body);
-        text(bg,phone.brand+"  ·  只有解锁才收到？",16,INK,true,0);
+        text(bg,"检查后台和定时",16,INK,true,0);
         text(bg,phone.batteryHelp+" 菜单名称可能因版本而异。",14,SUB,false,7);
         link(bg,"打开课铃的应用信息",a::appInfo);
         if (ready && !Alerts.clockMode(a)) {

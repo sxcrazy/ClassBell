@@ -224,23 +224,25 @@ public final class SetupTests {
         MainActivity a=new MainActivity();
         String[] makers={"vivo","iQOO","Xiaomi","Redmi","POCO","HUAWEI","HONOR",
                 "OPPO","realme","OnePlus","Samsung","Nothing"};
-        String[] expected={"vivo","iQOO","小米","小米","小米","华为","荣耀",
-                "OPPO","真我","一加","三星","Android"};
+        String[] menus={"后台耗电管理","后台耗电管理","后台自启动","后台自启动","后台自启动",
+                "应用启动管理","应用启动管理","应用耗电管理","应用耗电管理","应用耗电管理","后台使用限制","电池设置"};
+        String original=android.os.Build.BRAND;
+        a.launch(null,main());
         for (int i=0;i<makers.length;i++) {
             android.os.Build.BRAND=makers[i];
-            PhoneCheck check=new PhoneCheck(a);
-            check(check.brand.contains(expected[i]) && !check.batteryHelp.isEmpty());
+            a.guide.open(LOCK);
+            check(a.has("立即试听") && a.has("锁屏没显示？检查锁屏通知") && !a.has(makers[i]));
+            a.tap("锁屏没显示");
+            check(a.has("通知亮屏") && a.has("查看课铃的锁屏通知设置"));
+            a.tap("返回自检");
+            a.tap("没声音？");
+            check(a.has("换用课铃双音并试听"));
+            a.tap("返回自检");
+            a.tap("解锁才收到");
+            check(a.has(menus[i]));
+            a.tap("返回自检");
         }
-        android.os.Build.BRAND="vivo";
-        a.launch(null,main());
-        a.guide.open(LOCK);
-        check(a.has("立即试听") && a.has("查看 vivo 设置"));
-        a.tap("锁屏没显示");
-        check(a.has("通知与状态栏"));
-        a.tap("返回自检");
-        a.tap("解锁才收到");
-        check(a.has("后台耗电管理"));
-        a.tap("返回自检");
+        android.os.Build.BRAND=original;
         a.audio.volume=0;
         a.render();
         check(a.has("通知音量为零"));

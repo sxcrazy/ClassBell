@@ -14,28 +14,21 @@ import java.util.Locale;
 final class PhoneCheck {
     String sound="", channel="", display="", background="";
     String volume="";
-    final String brand;
     final String batteryHelp;
 
     PhoneCheck(Context c) {
         String id=(Build.BRAND+" "+Build.MANUFACTURER).toLowerCase(Locale.ROOT);
         if (id.contains("vivo") || id.contains("iqoo")) {
-            brand=id.contains("iqoo")?"iQOO":"vivo";
             batteryHelp="在设置里搜「自启动」，允许课铃自启动。再搜「后台耗电管理」，找到课铃，允许后台运行。部分版本叫「允许后台高耗电」。";
         } else if (id.contains("xiaomi") || id.contains("redmi") || id.contains("poco")) {
-            brand="小米 / Redmi";
             batteryHelp="在设置里搜「后台自启动」，允许课铃。再查看课铃的省电策略，必要时选「无限制」。";
         } else if (id.contains("oppo") || id.contains("realme") || id.contains("oneplus")) {
-            brand="OPPO / 一加 / 真我";
             batteryHelp="在设置里搜「自启动」和「应用耗电管理」，找到课铃，检查是否允许后台活动。";
         } else if (id.contains("huawei") || id.contains("honor")) {
-            brand=id.contains("honor")?"荣耀":"华为";
             batteryHelp="在设置里搜「应用启动管理」，找到课铃，检查自启动和后台活动。";
         } else if (id.contains("samsung")) {
-            brand="三星";
             batteryHelp="在设置里搜「后台使用限制」，检查课铃是否在休眠或深度休眠应用中。";
         } else {
-            brand="Android";
             batteryHelp="在课铃的应用信息里查看电池设置，检查是否允许后台活动。还可以在系统设置中搜索「自启动」。";
         }
         NotificationManager nm=c.getSystemService(NotificationManager.class);
@@ -69,11 +62,5 @@ final class PhoneCheck {
             if (Build.VERSION.SDK_INT>=28 && c.getSystemService(ActivityManager.class).isBackgroundRestricted())
                 background="系统限制了课铃在后台运行";
         } catch (RuntimeException ignored) { }
-    }
-
-    String displayHelp() {
-        if (brand.equals("vivo") || brand.equals("iQOO"))
-            return "到「通知与状态栏 → 应用通知管理 → 课铃」，打开锁屏通知。点进当前通知类别，选择有声提醒。若屏幕没亮，请手动点亮查看。";
-        return "在课铃的通知设置里打开锁屏通知，检查对应类别的提醒方式。想让屏幕亮起，可在系统设置里搜「通知亮屏」。";
     }
 }

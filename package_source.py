@@ -30,7 +30,7 @@ for name in files:
     if re.search(rb"(?:_sn|v_ids)=[A-Za-z0-9%]{12,}|BEGIN (?:RSA |EC )?PRIVATE KEY|[A-Z]:[\\/]Users[\\/]",data,re.I):
         raise ValueError("请检查个人数据 " + name)
     payload[name] = data
-target = root / "ClassBell-2.3-source.zip"
+target = root / "ClassBell-2.3.1-source.zip"
 with ZipFile(target, "w", ZIP_DEFLATED) as archive:
     for name, data in payload.items():
         archive.writestr("ClassBell/" + name, data)
