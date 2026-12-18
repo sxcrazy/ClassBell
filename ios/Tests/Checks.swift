@@ -26,7 +26,11 @@ import Foundation
         <tr><td>2</td><td>音乐【1周】<br>琴房</td></tr>
         </table></td></tr></table>
         """
-        let report = try Report(WebTable.decode(Data(html.utf8)))
+        rejects { try Source.link("http://demo.edu.cn/course") }
+        rejects { try Source.link("https://demo.edu.cn@invalid.example/course") }
+        rejects { try Source.link("https://localhost/course") }
+        _ = try Source.link("https://demo.example.cn/report/reportJsp/showReport.jsp?rpx=demo%2Fxskb.rpx&v_type=xskb")
+        let report = try Source.parse(Data(html.utf8))
         plan = try report.expand(plan,monday:monday)
         precondition(plan.lessons.count==5 && plan.lessons[0].last==2)
         precondition(plan.lessons[1].date==Beijing.add(1,to:monday) && plan.lessons[2].room=="B205")
