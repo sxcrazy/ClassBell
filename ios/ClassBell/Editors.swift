@@ -1,4 +1,5 @@
 import SwiftUI
+import UniformTypeIdentifiers
 
 struct MinuteField: View {
     let label: String
@@ -161,7 +162,19 @@ struct LessonEditor: View {
     }
 }
 
+private struct CalendarDocument: FileDocument {
+    static let type = UTType(filenameExtension:"ics") ?? .plainText
+    static var readableContentTypes: [UTType] { [type] }
+    let data: Data
+    init(data: Data) { self.data = data }
+    init(configuration: ReadConfiguration) throws { data = configuration.file.regularFileContents ?? Data() }
+    func fileWrapper(configuration: WriteConfiguration) throws -> FileWrapper { FileWrapper(regularFileWithContents:data) }
+}
+
 struct AlertSettings: View {
+    @State private var document: CalendarDocument?
+    @State private var exporting = false
+    @State private var error = ""
     @EnvironmentObject private var model: Model
     @Environment(\.dismiss) private var dismiss
     @Environment(\.openURL) private var openURL
@@ -191,7 +204,22 @@ struct AlertSettings: View {
                     Text("没声音时检查静音和专注模式。锁屏不显示时检查「锁定屏幕」和「显示预览」。").font(.footnote)
                     Button("重新检查并安排提醒") { model.refresh() }
                 }
+                Section {
+                    Button("导出后续课程到日历（.ics）") {
+                        do {
+                            document = CalendarDocument(data:try CalendarExport.data(model.plan,now:Date()))
+                            exporting = true
+                        } catch { self.error = error.localizedDescription }
+                    }
+                } footer: {
+                    Text("保存后请自行导入日历并核对提醒。文件包含课程和地点，不受总开关限制。重复导入可能重复提醒。")
+                }
             }
+            .fileExporter(isPresented:$exporting,document:document,contentType:CalendarDocument.type,defaultFilename:"课铃") { result in
+                if case .failure = result { error = "未能保存日历，请重新选择位置。" }
+                document = nil
+            }
+            .issue($error)
             .navigationTitle("提醒").navigationBarTitleDisplayMode(.inline)
             .toolbar { ToolbarItem(placement:.confirmationAction) { Button("完成") { dismiss() } } }
             .onAppear { model.refresh() }

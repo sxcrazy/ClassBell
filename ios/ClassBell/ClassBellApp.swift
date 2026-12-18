@@ -70,7 +70,7 @@ struct Home: View {
                     else {
                         TimelineView(.everyMinute) { context in nextCard(now:context.date) }
                         Button { page = .alerts } label: {
-                            Label(model.status,systemImage:plan.enabled && model.authorized ? "bell.badge" : "bell.slash")
+                            Label(model.plan.enabled ? model.status : "开启课前提醒  ›",systemImage:plan.enabled && model.authorized ? "bell.badge" : "bell.slash")
                                 .font(.subheadline.weight(.medium))
                                 .frame(maxWidth:.infinity,alignment:.leading).padding(13)
                                 .background(Color.spruce.opacity(0.10),in:RoundedRectangle(cornerRadius:16))
