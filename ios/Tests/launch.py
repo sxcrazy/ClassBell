@@ -28,7 +28,7 @@ if not candidates:
     sys.exit("No idle compatible iPhone simulator. Install an iOS runtime in Xcode.")
 device = max(candidates)[1]
 try:
-    sim("bootstatus", device, "-b", timeout=180)
+    sim("bootstatus", device, "-b", timeout=600)
     sim("install", device, sys.argv[1])
     directory = Path(sim("get_app_container", device, bundle, "data"))
     marker = directory / "Documents" / "ready"

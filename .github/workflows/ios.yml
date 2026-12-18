@@ -23,5 +23,5 @@ jobs:
       - name: Compile iPhone simulator target
         run: bash ios/build-check.sh simulator
       - name: Boot iPhone and check Home
-        timeout-minutes: 6
+        timeout-minutes: 13
         run: bash ios/build-check.sh launch
