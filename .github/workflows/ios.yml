@@ -1,0 +1,20 @@
+name: ClassBell iOS
+on:
+  push:
+    branches: [main, codex/ios]
+    paths: ['ios/**', '.github/workflows/ios.yml', 'tests/XlsTests.java', 'app/src/cn/xiaomeng/bell/SchoolXls.java']
+  pull_request:
+    paths: ['ios/**', '.github/workflows/ios.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  check:
+    runs-on: macos-15
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Check timetable and imports
+        run: bash ios/check.sh

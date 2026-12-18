@@ -23,3 +23,12 @@ local.properties
 .env*
 .idea/
 .gradle/
+
+# Xcode
+xcuserdata/
+DerivedData/
+*.xcuserstate
+*.ipa
+*.mobileprovision
+*.xcarchive/
+.DS_Store

@@ -1,0 +1,128 @@
+// !$*UTF8*$!
+{
+ archiveVersion = 1;
+ classes = {};
+ objectVersion = 77;
+ objects = {
+  A00000000000000000000001 = {
+   isa = PBXProject;
+   attributes = { BuildIndependentTargetsInParallel = 1; LastUpgradeCheck = 1600; };
+   buildConfigurationList = A00000000000000000000010;
+   developmentRegion = "zh-Hans";
+   knownRegions = ("zh-Hans", en, Base);
+   mainGroup = A00000000000000000000002;
+   preferredProjectObjectVersion = 77;
+   productRefGroup = A00000000000000000000003;
+   projectDirPath = "";
+   projectRoot = "";
+   targets = (A00000000000000000000006);
+  };
+  A00000000000000000000002 = {
+   isa = PBXGroup;
+   children = (A00000000000000000000004, A00000000000000000000003);
+   sourceTree = "<group>";
+  };
+  A00000000000000000000003 = {
+   isa = PBXGroup;
+   children = (A00000000000000000000005);
+   name = Products;
+   sourceTree = "<group>";
+  };
+  A00000000000000000000004 = {
+   isa = PBXFileSystemSynchronizedRootGroup;
+   path = ClassBell;
+   sourceTree = "<group>";
+  };
+  A00000000000000000000005 = {
+   isa = PBXFileReference;
+   explicitFileType = wrapper.application;
+   includeInIndex = 0;
+   path = ClassBell.app;
+   sourceTree = BUILT_PRODUCTS_DIR;
+  };
+  A00000000000000000000006 = {
+   isa = PBXNativeTarget;
+   buildConfigurationList = A00000000000000000000011;
+   buildPhases = (A00000000000000000000007, A00000000000000000000008, A00000000000000000000009);
+   buildRules = ();
+   dependencies = ();
+   fileSystemSynchronizedGroups = (A00000000000000000000004);
+   name = ClassBell;
+   productName = ClassBell;
+   productReference = A00000000000000000000005;
+   productType = "com.apple.product-type.application";
+  };
+  A00000000000000000000007 = { isa = PBXSourcesBuildPhase; buildActionMask = 2147483647; files = (); runOnlyForDeploymentPostprocessing = 0; };
+  A00000000000000000000008 = { isa = PBXFrameworksBuildPhase; buildActionMask = 2147483647; files = (); runOnlyForDeploymentPostprocessing = 0; };
+  A00000000000000000000009 = { isa = PBXResourcesBuildPhase; buildActionMask = 2147483647; files = (); runOnlyForDeploymentPostprocessing = 0; };
+  A00000000000000000000010 = {
+   isa = XCConfigurationList;
+   buildConfigurations = (A00000000000000000000012, A00000000000000000000013);
+   defaultConfigurationIsVisible = 0;
+   defaultConfigurationName = Release;
+  };
+  A00000000000000000000011 = {
+   isa = XCConfigurationList;
+   buildConfigurations = (A00000000000000000000014, A00000000000000000000015);
+   defaultConfigurationIsVisible = 0;
+   defaultConfigurationName = Release;
+  };
+  A00000000000000000000012 = {
+   isa = XCBuildConfiguration;
+   buildSettings = { SDKROOT = iphoneos; IPHONEOS_DEPLOYMENT_TARGET = 17.0; SWIFT_ACTIVE_COMPILATION_CONDITIONS = DEBUG; SWIFT_OPTIMIZATION_LEVEL = "-Onone"; };
+   name = Debug;
+  };
+  A00000000000000000000013 = {
+   isa = XCBuildConfiguration;
+   buildSettings = { SDKROOT = iphoneos; IPHONEOS_DEPLOYMENT_TARGET = 17.0; SWIFT_COMPILATION_MODE = wholemodule; VALIDATE_PRODUCT = YES; };
+   name = Release;
+  };
+  A00000000000000000000014 = {
+   isa = XCBuildConfiguration;
+   buildSettings = {
+    ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+    CODE_SIGN_STYLE = Automatic;
+    CURRENT_PROJECT_VERSION = 1;
+    GENERATE_INFOPLIST_FILE = YES;
+    INFOPLIST_KEY_CFBundleDisplayName = "课铃";
+    INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
+    INFOPLIST_KEY_UILaunchScreen_Generation = YES;
+    INFOPLIST_KEY_UISupportedInterfaceOrientations = "UIInterfaceOrientationPortrait UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
+    MARKETING_VERSION = 1.0;
+    PRODUCT_BUNDLE_IDENTIFIER = cn.xiaomeng.bell.ios;
+    PRODUCT_NAME = "$(TARGET_NAME)";
+    SUPPORTED_PLATFORMS = "iphoneos iphonesimulator";
+    SWIFT_VERSION = 5.0;
+    SWIFT_INCLUDE_PATHS = "$(SRCROOT)/Support";
+    HEADER_SEARCH_PATHS = "$(SDKROOT)/usr/include/libxml2";
+    OTHER_LDFLAGS = "-lxml2";
+    TARGETED_DEVICE_FAMILY = "1,2";
+   };
+   name = Debug;
+  };
+  A00000000000000000000015 = {
+   isa = XCBuildConfiguration;
+   buildSettings = {
+    ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+    CODE_SIGN_STYLE = Automatic;
+    CURRENT_PROJECT_VERSION = 1;
+    GENERATE_INFOPLIST_FILE = YES;
+    INFOPLIST_KEY_CFBundleDisplayName = "课铃";
+    INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
+    INFOPLIST_KEY_UILaunchScreen_Generation = YES;
+    INFOPLIST_KEY_UISupportedInterfaceOrientations = "UIInterfaceOrientationPortrait UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
+    MARKETING_VERSION = 1.0;
+    PRODUCT_BUNDLE_IDENTIFIER = cn.xiaomeng.bell.ios;
+    PRODUCT_NAME = "$(TARGET_NAME)";
+    SUPPORTED_PLATFORMS = "iphoneos iphonesimulator";
+    SWIFT_VERSION = 5.0;
+    SWIFT_INCLUDE_PATHS = "$(SRCROOT)/Support";
+    HEADER_SEARCH_PATHS = "$(SDKROOT)/usr/include/libxml2";
+    OTHER_LDFLAGS = "-lxml2";
+    TARGETED_DEVICE_FAMILY = "1,2";
+   };
+   name = Release;
+  };
+ };
+ rootObject = A00000000000000000000001;
+}
